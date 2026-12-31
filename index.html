@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>행정아, 올해는 제발 | 내가 바꾸고 싶은 행정 불편 한 줄</title>
+<meta name="description" content="세배하러 온 행정이에게 바꾸고 싶은 행정 불편을 한마디 해 주세요.">
+<meta name="theme-color" content="#bfdae1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="행정아, 올해는 제발">
+<meta property="og:description" content="세배하러 온 행정이에게 바꾸고 싶은 행정 불편을 한마디 해 주세요.">
+<meta property="og:url" content="https://minwoooo330.github.io/haengjeonga/">
+<meta property="og:image" content="https://minwoooo330.github.io/haengjeonga/og.jpg">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="fonts/YeonSung.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/kid/smile.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <div class="scene" aria-hidden="true">
+    <picture><source media="(max-width: 37.5rem)" srcset="img/room-phone.webp"><img class="room" src="img/room.webp" alt=""></picture>
+    <canvas id="floor"></canvas>
+    <canvas id="kid"></canvas>
+    <i class="sweat"></i><i class="sweat"></i><i class="sweat"></i>
+  </div>
+  <p class="bubble" id="bubble" role="status">새해 복 많이 받으세요!</p>
+</header>
+
+<!-- 행정이 앞에 펼친 종이 한 장이 페이지 끝까지 이어진다 -->
+<main class="sheet" id="sheet">
+  <form id="form" novalidate>
+    <div class="friend" id="friend" hidden>
+      <p><b id="friendLabel">친구가 먼저 남긴 한마디</b><span id="friendText"></span></p>
+      <button type="button" class="sub" id="friendAgree" aria-pressed="false">맞아 맞아</button>
+    </div>
+    <h1><label for="text">행정아, <span>올해는 제발</span></label></h1>
+    <p class="campaign" id="campaign">내가 바꾸고 싶은 행정 불편 한 줄</p>
+    <div class="say">
+      <div>
+        <textarea id="text" rows="2" maxlength="300" enterkeyhint="done" aria-describedby="campaign error tip note" placeholder="볼펜 좀 나오는 걸로 놔 줘"></textarea>
+        <p class="under"><span><span id="error" class="error" role="alert"></span><span id="tip">길게 써도 한 줄로 뽑아 드려요.</span></span><span><span id="count">0</span>/<span id="limit">300</span></span></p>
+      </div>
+      <button type="submit" class="main" id="submit">한마디 하기</button>
+    </div>
+    <div class="starters" id="starters" role="group" aria-label="골라서 하는 한마디"></div>
+    <p class="note" id="note">이름이나 연락처는 적지 마세요. 적은 말은 이 기기에만 저장돼요.</p>
+  </form>
+
+  <section id="done" hidden tabindex="-1" aria-label="행정이의 그림일기">
+    <div class="diary">
+      <canvas id="canvas" width="1080" height="1350" role="img"></canvas>
+      <img id="diaryImg" alt="" hidden>
+    </div>
+    <div class="after">
+      <button type="button" class="main" id="stamp" disabled>행정이가 받아 적는 중</button>
+      <div id="after" hidden>
+        <div class="put" id="put"><span class="drop"><img id="putImg" alt="" width="420" height="571"><i></i></span><p id="putText"></p><button type="button" class="sub" id="putGo">보러 가기</button></div>
+        <button type="button" class="main" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5.5 7 12l10 6.5"/><circle cx="17.5" cy="5" r="3"/><circle cx="6.5" cy="12" r="3"/><circle cx="17.5" cy="19" r="3"/></svg>친구네로 세배 보내기</button>
+        <div class="pair">
+          <button type="button" class="sub" id="save">일기 저장</button>
+          <button type="button" class="sub" id="again">한마디 더</button>
+        </div>
+        <p class="note">행정이가 내 한마디를 들고 친구에게 세배하러 가요. <span class="touch">일기는 길게 눌러도 저장돼요.</span></p>
+        <p class="note" id="ask" hidden>답변이 필요한 일이면 <a href="https://www.epeople.go.kr" target="_blank" rel="noopener">국민신문고</a>에도 남겨 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="all" aria-labelledby="allTitle">
+    <h2 id="allTitle">세뱃돈 대신 한마디</h2>
+    <p class="hint">복주머니를 누르면 쪽지가 나와요.</p>
+    <div class="rack" id="rack" role="group" aria-label="복주머니"></div>
+    <div class="find">
+      <form id="findForm" role="search"><input id="find" type="search" maxlength="20" enterkeyhint="search" autocomplete="off" aria-label="낱말로 쪽지 찾기" placeholder="낱말로 찾기 (예: 등본)"><button type="button" id="clear" hidden>지우기</button></form>
+      <p class="from" id="slipsTitle" role="status" tabindex="-1"></p>
+    </div>
+    <ul class="slips" id="slips"></ul>
+    <button type="button" class="sub next" id="next">다른 쪽지 꺼내기</button>
+  </section>
+
+  <div class="more">
+    <img src="img/kid/sit.webp" alt="" width="924" height="945" loading="lazy">
+    <div>
+      <p>세뱃돈보다 귀한 말씀,<br>꼭꼭 담아 둘게요.</p>
+      <button type="button" class="main" id="toTop">나도 한마디 하기</button>
+    </div>
+  </div>
+  <div class="roll" aria-hidden="true"></div>
+</main>
+
+<footer>
+  <p>행정이는 지어낸 캐릭터이고, ‘예시’라고 적힌 쪽지도 체험을 돕기 위해 지어낸 말입니다.</p>
+  <p>이 페이지는 캠페인 체험판입니다. 답변이 필요한 일은 <a href="https://www.epeople.go.kr" target="_blank" rel="noopener">국민신문고</a>에 남겨 주세요.</p>
+  <p>청년 공공AX 서포터즈 온라인 롤링페이퍼 출품작</p>
+</footer>
+
+<dialog class="send" id="send" aria-labelledby="sendTitle">
+  <div>
+    <img src="img/kid/greet.webp" alt="" width="924" height="945" loading="lazy">
+    <h2 id="sendTitle">링크를 복사했어요</h2>
+    <p id="sendText"></p>
+    <div class="link"><input id="sendLink" readonly aria-label="친구에게 보낼 링크"><button type="button" class="sub" id="sendCopy">복사</button></div>
+    <div class="pair">
+      <a class="sub" id="peek" target="_blank">친구 화면 보기</a>
+      <button type="button" class="sub" id="sendClose" autofocus>닫기</button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="undo" hidden>되돌리기</button></div>
+<noscript><p class="noscript">행정이에게 한마디 하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<script src="data.js"></script>
+<script src="gist.js"></script>
+<script src="stage.js"></script>
+<script src="diary.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
